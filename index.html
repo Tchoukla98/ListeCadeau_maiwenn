@@ -50,18 +50,17 @@
     ⚠️ Mode Démonstration (sauvegarde locale sur cet appareil).
   </div>
 
-  <!-- BOUTON MODE PARENTS EN DEHORS DU CADRE, TOUT EN HAUT, SUR TOUTE LA LARGEUR ET CENTRÉ -->
+  <!-- BOUTON MODE PARENTS -->
   <div class="max-w-5xl mx-auto px-4 pt-5 pb-3">
     <button id="parentModeBtn" onclick="handleParentAuth()" class="w-full py-3.5 px-5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-md">
       🔒 <span id="parentBtnLabel">Mode Parents</span>
     </button>
   </div>
 
-  <!-- HEADER CENTRÉ SUR TOUTE LA LARGEUR DU CADRE -->
+  <!-- HEADER -->
   <header class="max-w-5xl mx-auto px-4 pb-4">
     <div class="bg-white/90 backdrop-blur-md rounded-3xl shadow-lg p-5 sm:p-7 border border-white/60 text-center">
 
-      <!-- Badge de connexion + Badge Mode Parents actif juste en dessous -->
       <div class="flex flex-col items-center gap-1.5 mb-2">
         <span id="connectionBadge" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">
           <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span> Connexion...
@@ -71,7 +70,6 @@
         </span>
       </div>
 
-      <!-- Titre et sous-titre centrés -->
       <h1 id="mainTitle" class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900">
         🎅 Liste de Noël de Maïwenn
       </h1>
@@ -88,7 +86,7 @@
         </button>
       </div>
 
-      <!-- SÉLECTEUR LISTE PRIVÉE PARENTS (VISIBLE UNIQUEMENT EN MODE PARENTS) -->
+      <!-- SÉLECTEUR LISTE PRIVÉE PARENTS -->
       <div id="parentPrivateTabs" class="hidden mt-3 pt-3 border-t border-dashed border-indigo-200">
         <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 mb-2">
           🔐 Nos cadeaux (réservé aux parents)
@@ -124,7 +122,7 @@
     </div>
   </header>
 
-  <!-- PANNEAU PARENTS (BOUTONS D'ACTION + FORMULAIRE DÉROULANT) -->
+  <!-- PANNEAU PARENTS -->
   <section id="parentPanel" class="hidden max-w-5xl mx-auto px-4 mb-6">
     <div class="bg-white rounded-3xl shadow-md p-4 sm:p-5 border-2 border-indigo-200">
       <div class="flex flex-col sm:flex-row gap-2.5">
@@ -138,7 +136,6 @@
         </button>
       </div>
 
-      <!-- FORMULAIRE DÉROULANT (MASQUÉ PAR DÉFAUT) -->
       <form id="addGiftForm" onsubmit="handleAddGift(event)" class="hidden mt-5 pt-5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-12 gap-3">
         <div class="sm:col-span-5">
           <label class="block text-xs font-bold text-slate-600 mb-1">Nom du jouet / cadeau *</label>
@@ -153,7 +150,6 @@
           <input type="url" id="giftUrl" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm" />
         </div>
 
-        <!-- TÉLÉCHARGEMENT PHOTO -->
         <div class="sm:col-span-6">
           <label class="block text-xs font-bold text-slate-600 mb-1">Photo du cadeau (optionnel)</label>
           <label class="flex items-center justify-center gap-2 w-full px-3.5 py-2.5 rounded-xl border-2 border-dashed border-indigo-200 hover:border-indigo-400 bg-indigo-50/40 cursor-pointer text-xs sm:text-sm font-bold text-indigo-700 transition">
@@ -172,7 +168,6 @@
           <input type="text" id="giftNote" placeholder="Ex: Taille 4 ans ou coloris rose" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm" />
         </div>
 
-        <!-- CASE MULTI-ACHETEURS -->
         <div id="addMultiBuyerWrap" class="sm:col-span-12">
           <label class="flex items-start sm:items-center gap-3 p-3 rounded-2xl bg-sky-50/80 border border-sky-200 cursor-pointer hover:bg-sky-100/70 transition">
             <input type="checkbox" id="giftMultiBuyer" class="mt-0.5 sm:mt-0 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
@@ -197,9 +192,7 @@
 
   <!-- GRILLE DES CADEAUX -->
   <main class="max-w-5xl mx-auto px-4">
-    <div id="giftsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <!-- Cartes injectées en JS -->
-    </div>
+    <div id="giftsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     <div id="emptyState" class="hidden text-center py-16 bg-white/80 rounded-3xl shadow-sm">
       <p class="text-4xl mb-3">🎁</p>
       <p class="text-lg font-extrabold text-slate-700">Aucun cadeau dans cette vue</p>
@@ -207,14 +200,12 @@
     </div>
   </main>
 
-  <!-- MODALE APERÇU PHOTO ENTIÈRE + DESCRIPTIF -->
+  <!-- MODALE APERÇU PHOTO -->
   <div id="photoModal" onclick="if (event.target === this) closePhotoModal()" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
       <div class="relative bg-slate-950 flex items-center justify-center">
         <img id="photoModalImg" src="" alt="Aperçu complet" class="w-full max-h-[58vh] object-contain" />
-        <button onclick="closePhotoModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-900 flex items-center justify-center font-black shadow-md transition" aria-label="Fermer">
-          ✕
-        </button>
+        <button onclick="closePhotoModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-900 flex items-center justify-center font-black shadow-md transition" aria-label="Fermer">✕</button>
         <span id="photoModalPrice" class="hidden absolute bottom-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold bg-slate-900/85 text-white backdrop-blur-sm"></span>
       </div>
 
@@ -236,7 +227,7 @@
     </div>
   </div>
 
-  <!-- MODALE RÉSERVATION / MODIFICATION PAR LA FAMILLE (CLASSIQUE & MULTI-ACHETEURS) -->
+  <!-- MODALE RÉSERVATION -->
   <div id="reserveModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3 mb-4">
@@ -244,4 +235,1332 @@
           <span id="reserveModalBadge" class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Réservation cadeau</span>
           <h3 id="modalGiftTitle" class="text-xl font-black text-slate-900 mt-0.5">Nom du cadeau</h3>
         </div>
-        <button onclick="closeReserveModal()" class="w-8 h-8 rounded-full bg-slate-1
+        <button onclick="closeReserveModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      </div>
+
+      <div id="multiParticipantsSection" class="hidden mb-4 p-3.5 rounded-2xl bg-sky-50 border border-sky-200 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-sky-950" id="multiParticipantsHeader">🤝 Participants actuels</span>
+          <button type="button" id="newParticipantBtn" onclick="resetMultiFormToAdd()" class="hidden text-[11px] font-extrabold text-indigo-600 hover:text-indigo-800 underline">
+            + Nouvelle participation
+          </button>
+        </div>
+
+        <div id="multiModalGoalWrap" class="hidden space-y-1">
+          <div class="flex justify-between text-[11px] font-extrabold text-sky-900">
+            <span id="multiModalCollectedText">0 € / 200 €</span>
+            <span id="multiModalRemainingText">Reste 200 €</span>
+          </div>
+          <div class="w-full h-2 bg-sky-200/80 rounded-full overflow-hidden">
+            <div id="multiModalGoalBar" class="h-full bg-sky-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="multiParticipantsList" class="space-y-1.5"></div>
+      </div>
+
+      <div id="multiGoalReachedBanner" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-1">
+        <p class="text-sm font-black text-emerald-900">🎉 Le montant total de ce cadeau est atteint !</p>
+        <p class="text-xs text-emerald-800">Si vous faites partie des participants ci-dessus, cliquez sur « Modifier / Retirer » à côté de votre ligne avec votre code à 4 chiffres.</p>
+      </div>
+
+      <form id="reserveForm" onsubmit="submitReservation(event)" class="space-y-4">
+        <input type="hidden" id="modalGiftId" />
+        <input type="hidden" id="modalContributionId" />
+
+        <div id="multiModeBanner" class="hidden px-3 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-indigo-900 flex items-center justify-between">
+          <span id="multiModeBannerText">➕ Nouvelle participation</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Votre prénom (ou surnom) *</label>
+          <input type="text" id="reserverName" required placeholder="Ex: Mamie, Tonton Lucas, Marraine..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm font-semibold" />
+        </div>
+
+        <div>
+          <label id="reserverPinLabel" class="block text-xs font-bold text-slate-700 mb-1">
+            Choisissez un code secret à 4 chiffres *
+          </label>
+          <input
+            type="text"
+            id="reserverPin"
+            inputmode="numeric"
+            pattern="[0-9]{4}"
+            maxlength="4"
+            required
+            placeholder="Ex: 1234"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-base font-black tracking-widest text-center"
+          />
+          <p id="reserverPinHelp" class="text-[11px] text-slate-500 mt-1">
+            Permet de protéger votre réservation contre les fausses manipulations.
+          </p>
+          <p id="reserverPinError" class="hidden text-xs font-bold text-rose-600 mt-1">
+            ❌ Code secret incorrect. Seule la personne concernée peut modifier ou retirer ce choix.
+          </p>
+        </div>
+
+        <div id="reserverAmountWrap" class="hidden">
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold text-slate-700">
+              Montant de votre participation (€) *
+            </label>
+            <span id="reserverRemainingBadge" class="hidden text-[11px] font-extrabold text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full"></span>
+          </div>
+          <input
+            type="number"
+            id="reserverAmount"
+            min="1"
+            step="any"
+            placeholder="Ex: 50"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-sm font-bold"
+          />
+          <p id="reserverAmountError" class="hidden text-xs font-bold text-rose-600 mt-1"></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Petit message (optionnel)</label>
+          <input type="text" id="reserverComment" placeholder="Ex: Commandé ! / Participation au cadeau commun" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm" />
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2 pt-2">
+          <button type="submit" id="submitReservationBtn" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition">
+            ✅ Valider mon choix
+          </button>
+          <button type="button" id="cancelReservationBtn" onclick="releaseGift()" class="hidden py-3 px-4 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-sm transition">
+            🗑️ Libérer ce cadeau
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODALE CODE PIN PARENTS -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mx-auto mb-3">🔐</div>
+      <h3 class="text-lg font-black text-slate-900">Accès Parents</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-4">Entrez le code PIN pour gérer la liste et voir les prénoms.</p>
+      <form onsubmit="verifyPin(event)" class="space-y-3">
+        <input type="password" id="pinInput" inputmode="numeric" maxlength="12" required placeholder="••••••••" class="w-full text-center tracking-widest text-xl font-black px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none" />
+        <p id="pinError" class="hidden text-xs font-bold text-rose-600">Code incorrect</p>
+        <div class="flex gap-2">
+          <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Annuler</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Déverrouiller</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODALE ÉDITION PARENTS -->
+  <div id="editModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-black text-slate-900">✏️ Modifier le cadeau</h3>
+        <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      </div>
+      <form onsubmit="submitEditGift(event)" class="space-y-3">
+        <input type="hidden" id="editGiftId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Nom *</label>
+          <input type="text" id="editTitle" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Liste</label>
+            <select id="editList" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+              <option value="christmas">🎅 Noël (Public)</option>
+              <option value="parent_christmas">🎄 Noël (Parents)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Prix approx.</label>
+            <input type="text" id="editPrice" placeholder="Ex: 50€" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Lien boutique</label>
+          <input type="url" id="editUrl" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Photo du cadeau</label>
+          <label class="flex items-center justify-center gap-2 w-full px-3.5 py-2 rounded-xl border-2 border-dashed border-indigo-200 hover:border-indigo-400 bg-indigo-50/40 cursor-pointer text-xs font-bold text-indigo-700 transition">
+            <span>📷 Changer / choisir une image</span>
+            <input type="file" id="editImageFile" accept="image/*" onchange="handleFileSelect(event, 'edit')" class="hidden" />
+          </label>
+          <div id="editImagePreviewWrap" class="hidden mt-2 flex items-center gap-3 bg-slate-50 p-2 rounded-xl border border-slate-200">
+            <img id="editImagePreview" src="" alt="Aperçu" class="w-12 h-12 rounded-lg object-cover" />
+            <span class="text-xs text-slate-600 flex-1 truncate">Image sélectionnée</span>
+            <button type="button" onclick="clearSelectedImage('edit')" class="text-xs font-bold text-rose-600 px-2 py-1">Supprimer</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Précisions</label>
+          <input type="text" id="editNote" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+
+        <div>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-sky-50 border border-sky-200 cursor-pointer">
+            <input type="checkbox" id="editMultiBuyer" class="w-4 h-4 rounded text-indigo-600" />
+            <span class="text-xs font-extrabold text-sky-950">🤝 Cadeau multi-acheteurs (participation à plusieurs)</span>
+          </label>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeEditModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Annuler</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDD9gYUT-g3FX9-wcsOA7innUum26yOPBk",
+      authDomain: "listecadeau-3c03c.firebaseapp.com",
+      projectId: "listecadeau-3c03c",
+      storageBucket: "listecadeau-3c03c.firebasestorage.app",
+      messagingSenderId: "897843250691",
+      appId: "1:897843250691:web:8201131d24b467d6583036"
+    };
+
+    const COLLECTION_NAME = "gift_maiwenn";
+    const PARENT_PIN_HASH = "ed3be371d0ac2105d526dd0f1455629a731bd60c867e55d8bb851ded582f4d9f";
+
+    let currentList = "christmas";
+    let currentFilter = "all";
+    let isParentMode = false;
+    let hideNames = true;
+    let addImageDataUrl = "";
+    let editImageDataUrl = "";
+    let gifts = [];
+    let useFirebase = false;
+    let db = null;
+
+    const LIST_META = {
+      christmas: {
+        title: "🎅 Liste de Noël de Maïwenn",
+        subtitle: "Choisissez un cadeau pour éviter les doublons — modifiable à tout moment !",
+        shortLabel: "Noël",
+        themeClass: "theme-christmas",
+        emoji: "🎄",
+        isPrivate: false
+      },
+      parent_christmas: {
+        title: "🎄 Noël — Liste Parents (Maïwenn)",
+        subtitle: "Espace privé : nos idées de cadeaux de Noël pour elle (invisible pour la famille).",
+        shortLabel: "Noël Parents",
+        themeClass: "theme-parent-private",
+        emoji: "🎄",
+        isPrivate: true
+      }
+    };
+
+    const DEMO_STORAGE_KEY = "family_wishlists_maiwenn_v1";
+
+    function formatEuro(val) {
+      const rounded = Math.round(val * 100) / 100;
+      return `${Number.isInteger(rounded) ? rounded : rounded.toFixed(2).replace(".", ",")} €`;
+    }
+
+    function parseAmountValue(amountStr) {
+      if (amountStr === null || amountStr === undefined) return 0;
+      const cleaned = String(amountStr).replace(/\s/g, "").replace(",", ".");
+      const match = cleaned.match(/(\d+(?:\.\d+)?)/);
+      if (!match) return 0;
+      const num = parseFloat(match[1]);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function getContributions(gift) {
+      if (Array.isArray(gift.contributions)) return gift.contributions;
+      if (gift.isMultiBuyer && gift.reservedBy && gift.reservedBy.trim() !== "") {
+        return [{
+          id: "legacy-1",
+          name: gift.reservedBy.trim(),
+          pinHash: gift.reservedPinHash || "",
+          amount: "",
+          comment: gift.comment || ""
+        }];
+      }
+      return [];
+    }
+
+    function getMultiGoalStats(gift) {
+      const contribs = getContributions(gift);
+      const target = parseAmountValue(gift.price);
+      const collected = contribs.reduce((sum, c) => sum + parseAmountValue(c.amount), 0);
+      const hasTarget = target > 0;
+      const remaining = hasTarget ? Math.max(0, Math.round((target - collected) * 100) / 100) : null;
+      const isGoalReached = hasTarget && collected >= target;
+      const percent = hasTarget ? Math.min(100, Math.round((collected / target) * 100)) : 0;
+      return {
+        contribs,
+        target,
+        collected: Math.round(collected * 100) / 100,
+        hasTarget,
+        remaining,
+        isGoalReached,
+        percent
+      };
+    }
+
+    function isGiftTaken(gift) {
+      if (gift.isMultiBuyer) return getContributions(gift).length > 0;
+      return Boolean(gift.reservedBy && gift.reservedBy.trim() !== "");
+    }
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      useFirebase = true;
+
+      document.getElementById("demoBanner").classList.add("hidden");
+      const badge = document.getElementById("connectionBadge");
+      badge.className = "inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800";
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Synchronisé en direct`;
+
+      onSnapshot(collection(db, COLLECTION_NAME), (snapshot) => {
+        gifts = snapshot.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .filter(g => Boolean(g.title && String(g.title).trim() !== ""));
+        render();
+      }, (err) => {
+        console.error("Erreur lecture Firestore :", err);
+        initLocalMode();
+      });
+    } catch (err) {
+      console.error("Erreur Firebase :", err);
+      initLocalMode();
+    }
+
+    function initLocalMode() {
+      useFirebase = false;
+      document.getElementById("demoBanner").classList.remove("hidden");
+      const saved = localStorage.getItem(DEMO_STORAGE_KEY);
+      gifts = saved ? JSON.parse(saved) : [];
+      render();
+    }
+
+    function saveLocal() {
+      if (!useFirebase) {
+        localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(gifts));
+        render();
+      }
+    }
+
+    function compressImageFile(file, maxDimension = 800, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxDimension || height > maxDimension) {
+              if (width > height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handleFileSelect = async function(event, mode) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const compressedDataUrl = await compressImageFile(file);
+        if (mode === "add") {
+          addImageDataUrl = compressedDataUrl;
+          document.getElementById("addImagePreview").src = compressedDataUrl;
+          document.getElementById("addImagePreviewWrap").classList.remove("hidden");
+        } else {
+          editImageDataUrl = compressedDataUrl;
+          document.getElementById("editImagePreview").src = compressedDataUrl;
+          document.getElementById("editImagePreviewWrap").classList.remove("hidden");
+        }
+      } catch (err) {
+        alert("Impossible de charger cette image. Essayez une autre photo.");
+      }
+    };
+
+    window.clearSelectedImage = function(mode) {
+      if (mode === "add") {
+        addImageDataUrl = "";
+        document.getElementById("giftImageFile").value = "";
+        document.getElementById("addImagePreview").src = "";
+        document.getElementById("addImagePreviewWrap").classList.add("hidden");
+      } else {
+        editImageDataUrl = "";
+        document.getElementById("editImageFile").value = "";
+        document.getElementById("editImagePreview").src = "";
+        document.getElementById("editImagePreviewWrap").classList.add("hidden");
+      }
+    };
+
+    window.openPhotoModal = function(giftId) {
+      const gift = gifts.find(g => g.id === giftId);
+      if (!gift || !gift.image) return;
+
+      const isPrivateList = Boolean(LIST_META[gift.list]?.isPrivate);
+      const isTaken = isGiftTaken(gift);
+      const stats = getMultiGoalStats(gift);
+
+      document.getElementById("photoModalImg").src = gift.image;
+      document.getElementById("photoModalTitle").textContent = gift.title;
+
+      const priceEl = document.getElementById("photoModalPrice");
+      if (gift.price) {
+        priceEl.textContent = gift.price;
+        priceEl.classList.remove("hidden");
+      } else {
+        priceEl.classList.add("hidden");
+      }
+
+      const statusEl = document.getElementById("photoModalStatus");
+      if (isPrivateList) {
+        statusEl.textContent = isTaken ? "✅ Acheté / Validé" : "💡 Idée";
+        statusEl.className = `shrink-0 px-3 py-1 rounded-full text-xs font-extrabold ${isTaken ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-800"}`;
+      } else if (gift.isMultiBuyer) {
+        if (stats.isGoalReached) {
+          statusEl.textContent = `✅ Cagnotte complète (${formatEuro(stats.collected)})`;
+          statusEl.className = "shrink-0 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white";
+        } else {
+          statusEl.textContent = `🤝 Multi-acheteurs (${stats.contribs.length})`;
+          statusEl.className = "shrink-0 px-3 py-1 rounded-full text-xs font-extrabold bg-sky-600 text-white";
+        }
+      } else if (isTaken) {
+        statusEl.textContent = "✅ Réservé";
+        statusEl.className = "shrink-0 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white";
+      } else {
+        statusEl.textContent = "✨ Disponible";
+        statusEl.className = "shrink-0 px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 text-slate-800";
+      }
+
+      const noteEl = document.getElementById("photoModalNote");
+      if (gift.note && gift.note.trim() !== "") {
+        noteEl.textContent = gift.note;
+        noteEl.classList.remove("hidden");
+      } else {
+        noteEl.classList.add("hidden");
+      }
+
+      const urlEl = document.getElementById("photoModalUrl");
+      if (gift.url && gift.url.trim() !== "") {
+        urlEl.href = gift.url;
+        urlEl.classList.remove("hidden");
+      } else {
+        urlEl.classList.add("hidden");
+      }
+
+      const actionBtn = document.getElementById("photoModalActionBtn");
+      if (isPrivateList) {
+        actionBtn.textContent = isTaken ? "↩️ Remettre en idée" : "✅ Marquer comme acheté";
+        actionBtn.className = "flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition";
+        actionBtn.onclick = () => { closePhotoModal(); toggleParentPurchased(gift.id); };
+      } else if (gift.isMultiBuyer) {
+        actionBtn.textContent = stats.isGoalReached ? "🔒 Complet — Gérer ma participation" : "🤝 Participer / Gérer ma part";
+        actionBtn.className = stats.isGoalReached
+          ? "flex-1 py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition"
+          : "flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition";
+        actionBtn.onclick = () => { closePhotoModal(); openReserveModal(gift.id); };
+      } else {
+        actionBtn.textContent = isTaken ? "🔒 Modifier / Libérer ce choix" : "🙋‍♀️ Je le prends !";
+        actionBtn.className = isTaken
+          ? "flex-1 py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition"
+          : "flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition";
+        actionBtn.onclick = () => { closePhotoModal(); openReserveModal(gift.id); };
+      }
+
+      document.getElementById("photoModal").classList.remove("hidden");
+    };
+
+    window.closePhotoModal = function() {
+      document.getElementById("photoModal").classList.add("hidden");
+      document.getElementById("photoModalImg").src = "";
+    };
+
+    window.switchList = function(listName) {
+      if (!LIST_META[listName] || (LIST_META[listName]?.isPrivate && !isParentMode)) {
+        listName = "christmas";
+      }
+      currentList = listName;
+      const meta = LIST_META[listName];
+
+      document.body.classList.remove("theme-christmas", "theme-parent-private");
+      document.body.classList.add(meta.themeClass);
+
+      document.getElementById("mainTitle").textContent = meta.title;
+      document.getElementById("mainSubtitle").textContent = meta.subtitle;
+      document.getElementById("parentTargetListName").textContent = meta.shortLabel;
+
+      const addMultiWrap = document.getElementById("addMultiBuyerWrap");
+      if (meta.isPrivate) {
+        addMultiWrap.classList.add("hidden");
+        document.getElementById("giftMultiBuyer").checked = false;
+      } else {
+        addMultiWrap.classList.remove("hidden");
+      }
+
+      const tabChristmas = document.getElementById("tab-christmas");
+      const countChristmas = document.getElementById("count-christmas");
+      if (listName === "christmas") {
+        tabChristmas.className = "w-full py-3 px-4 rounded-xl font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-rose-600 text-white shadow-md";
+        countChristmas.className = "ml-1 text-xs px-2 py-0.5 rounded-full bg-white/25";
+      } else {
+        tabChristmas.className = "w-full py-3 px-4 rounded-xl font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-white/60";
+        countChristmas.className = "ml-1 text-xs px-2 py-0.5 rounded-full bg-slate-200 text-slate-700";
+      }
+
+      const tabParentChristmas = document.getElementById("tab-parent_christmas");
+      const countParentChristmas = document.getElementById("count-parent_christmas");
+      if (listName === "parent_christmas") {
+        tabParentChristmas.className = "w-full py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-md";
+        countParentChristmas.className = "ml-1 text-xs px-2 py-0.5 rounded-full bg-white/25 text-white";
+      } else {
+        tabParentChristmas.className = "w-full py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 text-indigo-900 hover:bg-white/70";
+        countParentChristmas.className = "ml-1 text-xs px-2 py-0.5 rounded-full bg-indigo-200/70 text-indigo-900";
+      }
+
+      render();
+    };
+
+    window.setFilter = function(filter) {
+      currentFilter = filter;
+      ["all", "available", "reserved"].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        btn.className = f === filter
+          ? "filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm"
+          : "filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900";
+      });
+      render();
+    };
+
+    window.toggleHideNames = function() {
+      if (!isParentMode) return;
+      hideNames = !hideNames;
+      updateNamesButtonLabel();
+      render();
+    };
+
+    function updateNamesButtonLabel() {
+      const label = document.getElementById("toggleNamesLabel");
+      if (label) label.textContent = hideNames ? "Afficher les prénoms" : "Masquer les prénoms";
+    }
+
+    window.toggleAddForm = function(forceState) {
+      const form = document.getElementById("addGiftForm");
+      const icon = document.getElementById("toggleAddFormIcon");
+      const shouldOpen = typeof forceState === "boolean" ? forceState : form.classList.contains("hidden");
+      form.classList.toggle("hidden", !shouldOpen);
+      icon.textContent = shouldOpen ? "➖" : "➕";
+    };
+
+    function render() {
+      if (LIST_META[currentList]?.isPrivate && !isParentMode) {
+        switchList("christmas");
+        return;
+      }
+
+      const christmasGifts = gifts.filter(g => (g.list || "christmas") === "christmas");
+      const parentChristmasGifts = gifts.filter(g => g.list === "parent_christmas");
+
+      document.getElementById("count-christmas").textContent = christmasGifts.length;
+      document.getElementById("count-parent_christmas").textContent = parentChristmasGifts.length;
+
+      const isPrivateList = Boolean(LIST_META[currentList]?.isPrivate);
+      const listGifts = isPrivateList ? parentChristmasGifts : christmasGifts;
+      const takenCount = listGifts.filter(g => isGiftTaken(g)).length;
+      const totalCount = listGifts.length;
+      const pct = totalCount === 0 ? 0 : Math.round((takenCount / totalCount) * 100);
+
+      document.getElementById("filter-available").textContent = isPrivateList ? "Idées" : "Disponibles";
+      document.getElementById("filter-reserved").textContent = isPrivateList ? "Achetés" : "Réservés";
+
+      document.getElementById("progressText").textContent = isPrivateList
+        ? `${takenCount} acheté${takenCount > 1 ? "s" : ""} sur ${totalCount} idée${totalCount > 1 ? "s" : ""}`
+        : `${takenCount} choisi${takenCount > 1 ? "s" : ""} sur ${totalCount} cadeau${totalCount > 1 ? "x" : ""}`;
+      document.getElementById("progressPercent").textContent = `${pct}%`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      const filtered = listGifts.filter(g => {
+        const isTaken = isGiftTaken(g);
+        const stats = getMultiGoalStats(g);
+        if (currentFilter === "available") return g.isMultiBuyer ? !stats.isGoalReached : !isTaken;
+        if (currentFilter === "reserved") return g.isMultiBuyer ? (stats.isGoalReached || isTaken) : isTaken;
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        const aDone = a.isMultiBuyer ? getMultiGoalStats(a).isGoalReached : isGiftTaken(a);
+        const bDone = b.isMultiBuyer ? getMultiGoalStats(b).isGoalReached : isGiftTaken(b);
+        if (aDone !== bDone) return aDone - bDone;
+        return (a.title || "").trim().localeCompare((b.title || "").trim(), "fr", { sensitivity: "base" });
+      });
+
+      const grid = document.getElementById("giftsGrid");
+      const emptyState = document.getElementById("emptyState");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      const placeholderEmoji = LIST_META[currentList]?.emoji || "🎁";
+
+      grid.innerHTML = filtered.map(gift => {
+        const isMulti = Boolean(gift.isMultiBuyer) && !isPrivateList;
+        const stats = getMultiGoalStats(gift);
+        const contribs = stats.contribs;
+        const isTaken = isGiftTaken(gift);
+        const isCompleted = isMulti ? stats.isGoalReached : isTaken;
+        const showRealName = isParentMode && !hideNames;
+        const displayName = showRealName ? escapeHtml(gift.reservedBy) : "un proche 🤫";
+        const hasImage = Boolean(gift.image && gift.image.trim() !== "");
+
+        const placeholderGradient = isPrivateList
+          ? "from-indigo-50 to-purple-100"
+          : (isMulti ? "from-sky-50 to-indigo-100" : "from-rose-50 to-pink-100");
+
+        let topBadgeHtml = "";
+        if (isPrivateList) {
+          topBadgeHtml = `<span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-extrabold shadow-sm ${isTaken ? "bg-emerald-600 text-white" : "bg-indigo-600 text-white"}">${isTaken ? "✅ Acheté" : "💡 Idée Parents"}</span>`;
+        } else if (isMulti) {
+          topBadgeHtml = stats.isGoalReached
+            ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-extrabold shadow-sm bg-emerald-600 text-white">✅ Cagnotte complète</span>`
+            : `<span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-extrabold shadow-sm bg-sky-600 text-white">🤝 Multi-acheteurs${contribs.length > 0 ? ` (${contribs.length})` : ""}</span>`;
+        } else {
+          topBadgeHtml = `<span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-extrabold shadow-sm ${isTaken ? "bg-emerald-600 text-white" : "bg-white/95 text-slate-800"}">${isTaken ? "✅ Réservé" : "✨ Disponible"}</span>`;
+        }
+
+        let statusBlockHtml = "";
+        if (!isPrivateList) {
+          if (isMulti) {
+            const goalBarHtml = stats.hasTarget ? `
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] font-extrabold ${stats.isGoalReached ? "text-emerald-900" : "text-sky-950"}">
+                  <span>${formatEuro(stats.collected)} / ${formatEuro(stats.target)}</span>
+                  <span>${stats.isGoalReached ? "Objectif atteint !" : `Reste ${formatEuro(stats.remaining)}`}</span>
+                </div>
+                <div class="w-full h-2 ${stats.isGoalReached ? "bg-emerald-200" : "bg-sky-200/80"} rounded-full overflow-hidden">
+                  <div class="h-full ${stats.isGoalReached ? "bg-emerald-600" : "bg-sky-600"} transition-all duration-500 rounded-full" style="width: ${stats.percent}%"></div>
+                </div>
+              </div>
+            ` : "";
+
+            if (contribs.length > 0 || stats.hasTarget) {
+              const boxTheme = stats.isGoalReached ? "bg-emerald-100/70 border-emerald-200 text-emerald-950" : "bg-sky-50 border-sky-200 text-sky-950";
+              if (showRealName && contribs.length > 0) {
+                const lines = contribs.map(c => {
+                  const amountVal = parseAmountValue(c.amount);
+                  const amountTxt = amountVal > 0 ? ` — <span class="font-extrabold">${formatEuro(amountVal)}</span>` : "";
+                  const commentTxt = c.comment && c.comment.trim() ? ` <span class="italic opacity-85">(« ${escapeHtml(c.comment.trim())} »)</span>` : "";
+                  return `<li>• <span class="font-bold">${escapeHtml(c.name)}</span>${amountTxt}${commentTxt}</li>`;
+                }).join("");
+
+                statusBlockHtml = `
+                  <div class="mt-4 p-3 rounded-2xl border ${boxTheme} text-xs space-y-2">
+                    ${goalBarHtml}
+                    <div class="flex items-center justify-between font-extrabold">
+                      <span>🤝 ${contribs.length} participant${contribs.length > 1 ? "s" : ""}</span>
+                      ${(!stats.hasTarget && stats.collected > 0) ? `<span>Total : ${formatEuro(stats.collected)}</span>` : ""}
+                    </div>
+                    <ul class="space-y-1">${lines}</ul>
+                  </div>
+                `;
+              } else {
+                const secretLine = contribs.length > 0
+                  ? `<p class="font-extrabold">🤝 ${contribs.length} proche${contribs.length > 1 ? "s" : ""} participe${contribs.length > 1 ? "nt" : ""} 🤫</p>`
+                  : `<p class="font-bold text-sky-900">💡 Cadeau à financer à plusieurs</p>`;
+                const subLine = stats.isGoalReached
+                  ? `<p class="text-[11px] text-emerald-800">Le montant du cadeau est entièrement réuni.</p>`
+                  : `<p class="text-[11px] text-sky-800">Vous pouvez ajouter votre participation !</p>`;
+
+                statusBlockHtml = `
+                  <div class="mt-4 p-3 rounded-2xl border ${boxTheme} text-xs space-y-2">
+                    ${goalBarHtml}
+                    <div>${secretLine}${subLine}</div>
+                  </div>
+                `;
+              }
+            }
+          } else if (isTaken) {
+            statusBlockHtml = `
+              <div class="mt-4 p-3 rounded-2xl bg-emerald-100/70 border border-emerald-200 text-xs text-emerald-950">
+                <p class="font-extrabold">🎁 Pris par : ${displayName}</p>
+                ${gift.comment && showRealName ? `<p class="mt-1 italic text-emerald-800">« ${escapeHtml(gift.comment)} »</p>` : ""}
+              </div>
+            `;
+          }
+        }
+
+        let mainActionHtml = "";
+        if (isPrivateList) {
+          mainActionHtml = `<button onclick="toggleParentPurchased('${gift.id}')" class="w-full py-2.5 px-4 rounded-xl ${isTaken ? "bg-white hover:bg-slate-50 border border-slate-300 text-slate-700" : "bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"} font-extrabold text-xs sm:text-sm transition">${isTaken ? "↩️ Remettre en idée" : "✅ Marquer comme acheté"}</button>`;
+        } else if (isMulti) {
+          mainActionHtml = stats.isGoalReached
+            ? `<button onclick="openReserveModal('${gift.id}')" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition">🔒 Complet — Modifier / Retirer ma part</button>`
+            : `<button onclick="openReserveModal('${gift.id}')" class="w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">🤝 Participer${contribs.length > 0 ? " / Gérer ma part" : " à ce cadeau"}</button>`;
+        } else if (isTaken) {
+          mainActionHtml = `<button onclick="openReserveModal('${gift.id}')" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition">🔒 Modifier / Libérer ce choix</button>`;
+        } else {
+          mainActionHtml = `<button onclick="openReserveModal('${gift.id}')" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">🙋‍♀️ Je le prends !</button>`;
+        }
+
+        return `
+          <article class="card-hover bg-white rounded-3xl shadow-sm border ${isCompleted ? "border-emerald-200 bg-emerald-50/30" : (isMulti ? "border-sky-200" : (isPrivateList ? "border-indigo-100" : "border-slate-100"))} overflow-hidden flex flex-col justify-between">
+            <div>
+              <div ${hasImage ? `onclick="openPhotoModal('${gift.id}')"` : ""} class="relative h-44 bg-slate-100 flex items-center justify-center overflow-hidden ${hasImage ? "cursor-zoom-in group" : ""}">
+                ${hasImage
+                  ? `<img src="${escapeHtml(gift.image)}" alt="${escapeHtml(gift.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${isCompleted ? "opacity-75" : ""}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                     <div class="hidden w-full h-full items-center justify-center text-5xl bg-gradient-to-br from-slate-100 to-slate-200">${placeholderEmoji}</div>
+                     <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-black/60 text-white backdrop-blur-sm">🔍 Agrandir</span>`
+                  : `<div class="w-full h-full flex items-center justify-center text-5xl bg-gradient-to-br ${placeholderGradient}">${placeholderEmoji}</div>`
+                }
+                ${topBadgeHtml}
+                ${gift.price ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-900/80 text-white backdrop-blur-sm">${escapeHtml(gift.price)}</span>` : ""}
+              </div>
+
+              <div class="p-5">
+                <h3 class="font-extrabold text-lg text-slate-900 leading-snug ${isCompleted ? "line-through decoration-emerald-500/60 text-slate-600" : ""}">${escapeHtml(gift.title)}</h3>
+                ${gift.note ? `<p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">${escapeHtml(gift.note)}</p>` : ""}
+                ${gift.url ? `<a href="${escapeHtml(gift.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-800 mt-3">🔗 Voir l'idée en boutique ↗</a>` : ""}
+                ${statusBlockHtml}
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-2 flex flex-col gap-2">
+              ${mainActionHtml}
+              ${isParentMode ? `
+                <div class="flex gap-2 pt-1 border-t border-slate-100">
+                  <button onclick="openEditModal('${gift.id}')" class="flex-1 py-1.5 px-3 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs">Modifier</button>
+                  <button onclick="deleteGift('${gift.id}')" class="flex-1 py-1.5 px-3 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs">Supprimer</button>
+                </div>
+              ` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.toggleParentPurchased = async function(giftId) {
+      if (!isParentMode) return;
+      const gift = gifts.find(g => g.id === giftId);
+      if (!gift) return;
+      const isCurrentlyPurchased = isGiftTaken(gift);
+      const payload = { reservedBy: isCurrentlyPurchased ? "" : "Parents", reservedPinHash: "", comment: "" };
+
+      if (useFirebase) {
+        await updateDoc(doc(db, COLLECTION_NAME, giftId), payload);
+      } else {
+        const idx = gifts.findIndex(g => g.id === giftId);
+        if (idx !== -1) { gifts[idx] = { ...gifts[idx], ...payload }; saveLocal(); }
+      }
+    };
+
+    function isPinAuthorized(storedPinHash, enteredPin) {
+      if (isParentMode || !storedPinHash) return true;
+      const cleanPin = (enteredPin || "").trim();
+      if (!cleanPin) return false;
+      const hash = sha256Pure(cleanPin);
+      return hash === storedPinHash || hash === PARENT_PIN_HASH;
+    }
+
+    function renderMultiParticipantsInModal(gift) {
+      const stats = getMultiGoalStats(gift);
+      const contribs = stats.contribs;
+      const section = document.getElementById("multiParticipantsSection");
+      const listEl = document.getElementById("multiParticipantsList");
+      const headerEl = document.getElementById("multiParticipantsHeader");
+      const goalWrap = document.getElementById("multiModalGoalWrap");
+
+      if (!gift.isMultiBuyer || (contribs.length === 0 && !stats.hasTarget)) {
+        section.classList.add("hidden");
+        return;
+      }
+
+      section.classList.remove("hidden");
+      headerEl.textContent = `🤝 Participants (${contribs.length})`;
+
+      if (stats.hasTarget) {
+        goalWrap.classList.remove("hidden");
+        document.getElementById("multiModalCollectedText").textContent = `${formatEuro(stats.collected)} / ${formatEuro(stats.target)}`;
+        document.getElementById("multiModalRemainingText").textContent = stats.isGoalReached ? "Complet !" : `Reste ${formatEuro(stats.remaining)}`;
+        document.getElementById("multiModalGoalBar").style.width = `${stats.percent}%`;
+      } else {
+        goalWrap.classList.add("hidden");
+      }
+
+      const showRealName = isParentMode && !hideNames;
+      if (contribs.length === 0) {
+        listEl.innerHTML = `<p class="text-[11px] text-sky-800 italic">Soyez le premier à participer !</p>`;
+        return;
+      }
+
+      listEl.innerHTML = contribs.map((c, index) => {
+        const amt = parseAmountValue(c.amount);
+        const label = showRealName ? `${escapeHtml(c.name)}${amt > 0 ? ` (${formatEuro(amt)})` : ""}` : `Participant #${index + 1} 🤫`;
+        return `
+          <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-sky-100 text-xs">
+            <span class="font-bold text-slate-800 truncate">${label}</span>
+            <button type="button" onclick="selectContributionToEdit('${gift.id}', '${c.id}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold text-[11px] transition">🔒 Modifier / Retirer</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.selectContributionToEdit = function(giftId, contribId) {
+      const gift = gifts.find(g => g.id === giftId);
+      if (!gift) return;
+      const stats = getMultiGoalStats(gift);
+      const contribIndex = stats.contribs.findIndex(c => c.id === contribId);
+      const contrib = stats.contribs[contribIndex];
+      if (!contrib) return;
+
+      const savedPin = localStorage.getItem("family_member_pin") || "";
+
+      document.getElementById("reserveForm").classList.remove("hidden");
+      document.getElementById("multiGoalReachedBanner").classList.add("hidden");
+      document.getElementById("modalContributionId").value = contrib.id;
+      document.getElementById("reserverPinError").classList.add("hidden");
+      document.getElementById("reserverAmountError").classList.add("hidden");
+
+      const modeBanner = document.getElementById("multiModeBanner");
+      modeBanner.classList.remove("hidden");
+      document.getElementById("multiModeBannerText").textContent = (isParentMode && !hideNames)
+        ? `✏️ Modification : ${contrib.name}`
+        : `✏️ Modification : Participant #${contribIndex + 1}`;
+
+      document.getElementById("newParticipantBtn").classList.toggle("hidden", stats.isGoalReached);
+      document.getElementById("reserverName").value = (isParentMode && !hideNames) ? contrib.name : "";
+      const existingAmt = parseAmountValue(contrib.amount);
+      document.getElementById("reserverAmount").value = (isParentMode && !hideNames && existingAmt > 0) ? existingAmt : "";
+      document.getElementById("reserverComment").value = (isParentMode && !hideNames) ? (contrib.comment || "") : "";
+
+      const remBadge = document.getElementById("reserverRemainingBadge");
+      if (stats.hasTarget) {
+        remBadge.textContent = `Max disponible : ${formatEuro(Math.round((stats.remaining + existingAmt) * 100) / 100)}`;
+        remBadge.classList.remove("hidden");
+      } else {
+        remBadge.classList.add("hidden");
+      }
+
+      const pinInput = document.getElementById("reserverPin");
+      pinInput.value = (savedPin && contrib.pinHash && sha256Pure(savedPin) === contrib.pinHash) ? savedPin : "";
+      pinInput.required = !isParentMode && Boolean(contrib.pinHash);
+      document.getElementById("reserverPinLabel").textContent = isParentMode ? "Code secret à 4 chiffres (non requis en Mode Parents)" : "Votre code secret à 4 chiffres *";
+      document.getElementById("reserverPinHelp").textContent = isParentMode ? "En tant que parent, vous pouvez modifier ou retirer cette participation." : "Saisissez le code à 4 chiffres choisi lors de votre participation.";
+
+      document.getElementById("submitReservationBtn").textContent = "✅ Mettre à jour ma part";
+      const cancelBtn = document.getElementById("cancelReservationBtn");
+      cancelBtn.textContent = "🗑️ Retirer ma part";
+      cancelBtn.classList.remove("hidden");
+    };
+
+    window.resetMultiFormToAdd = function() {
+      const giftId = document.getElementById("modalGiftId").value;
+      const gift = gifts.find(g => g.id === giftId);
+      const stats = gift ? getMultiGoalStats(gift) : { hasTarget: false, isGoalReached: false, remaining: 0, contribs: [] };
+
+      document.getElementById("modalContributionId").value = "";
+      document.getElementById("reserverPinError").classList.add("hidden");
+      document.getElementById("reserverAmountError").classList.add("hidden");
+      document.getElementById("newParticipantBtn").classList.add("hidden");
+
+      const formEl = document.getElementById("reserveForm");
+      const reachedBanner = document.getElementById("multiGoalReachedBanner");
+
+      if (stats.isGoalReached) {
+        formEl.classList.add("hidden");
+        reachedBanner.classList.remove("hidden");
+        return;
+      }
+
+      formEl.classList.remove("hidden");
+      reachedBanner.classList.add("hidden");
+
+      const modeBanner = document.getElementById("multiModeBanner");
+      if (stats.contribs.length > 0) {
+        modeBanner.classList.remove("hidden");
+        document.getElementById("multiModeBannerText").textContent = `➕ Ajouter un nouveau participant (#${stats.contribs.length + 1})`;
+      } else {
+        modeBanner.classList.add("hidden");
+      }
+
+      document.getElementById("reserverName").value = "";
+      document.getElementById("reserverPin").value = "";
+      document.getElementById("reserverPin").required = true;
+      document.getElementById("reserverPinLabel").textContent = "Choisissez un code secret à 4 chiffres *";
+      document.getElementById("reserverPinHelp").textContent = "Retenez ces 4 chiffres : ils vous permettront de modifier ou retirer cette part.";
+      document.getElementById("reserverAmount").value = "";
+      document.getElementById("reserverComment").value = "";
+
+      const remBadge = document.getElementById("reserverRemainingBadge");
+      if (stats.hasTarget) {
+        remBadge.textContent = `Reste à financer : ${formatEuro(stats.remaining)}`;
+        remBadge.classList.remove("hidden");
+      } else {
+        remBadge.classList.add("hidden");
+      }
+
+      document.getElementById("submitReservationBtn").textContent = "🤝 Valider ma participation";
+      document.getElementById("cancelReservationBtn").classList.add("hidden");
+    };
+
+    window.openReserveModal = function(giftId) {
+      const gift = gifts.find(g => g.id === giftId);
+      if (!gift) return;
+
+      document.getElementById("modalGiftId").value = gift.id;
+      document.getElementById("modalContributionId").value = "";
+      document.getElementById("modalGiftTitle").textContent = gift.title;
+      document.getElementById("reserverPinError").classList.add("hidden");
+      document.getElementById("reserverAmountError").classList.add("hidden");
+
+      const savedUser = localStorage.getItem("family_member_name") || "";
+      const savedPin = localStorage.getItem("family_member_pin") || "";
+
+      const nameInput = document.getElementById("reserverName");
+      const pinInput = document.getElementById("reserverPin");
+      const amountWrap = document.getElementById("reserverAmountWrap");
+      const amountInput = document.getElementById("reserverAmount");
+      const badgeEl = document.getElementById("reserveModalBadge");
+      const submitBtn = document.getElementById("submitReservationBtn");
+      const cancelBtn = document.getElementById("cancelReservationBtn");
+
+      if (gift.isMultiBuyer) {
+        badgeEl.textContent = "🤝 Cadeau multi-acheteurs";
+        amountWrap.classList.remove("hidden");
+        amountInput.required = true;
+        renderMultiParticipantsInModal(gift);
+        resetMultiFormToAdd();
+      } else {
+        document.getElementById("reserveForm").classList.remove("hidden");
+        document.getElementById("multiGoalReachedBanner").classList.add("hidden");
+        document.getElementById("multiModeBanner").classList.add("hidden");
+        amountWrap.classList.add("hidden");
+        amountInput.required = false;
+        document.getElementById("multiParticipantsSection").classList.add("hidden");
+        document.getElementById("newParticipantBtn").classList.add("hidden");
+
+        const isReserved = Boolean(gift.reservedBy && gift.reservedBy.trim() !== "");
+        if (isReserved) {
+          badgeEl.textContent = "Modifier / Libérer la réservation";
+          nameInput.value = (isParentMode && !hideNames) ? gift.reservedBy : (savedUser || "");
+          document.getElementById("reserverComment").value = (isParentMode && !hideNames) ? (gift.comment || "") : "";
+          pinInput.value = (savedPin && gift.reservedPinHash && sha256Pure(savedPin) === gift.reservedPinHash) ? savedPin : "";
+          pinInput.required = !isParentMode && Boolean(gift.reservedPinHash);
+          document.getElementById("reserverPinLabel").textContent = isParentMode ? "Code secret à 4 chiffres (non requis en Mode Parents)" : "Votre code secret à 4 chiffres *";
+          document.getElementById("reserverPinHelp").textContent = isParentMode ? "En tant que parent, vous pouvez modifier ou libérer ce cadeau directement." : "Saisissez le code à 4 chiffres choisi lors de la réservation.";
+          submitBtn.textContent = "✅ Enregistrer la modification";
+          cancelBtn.textContent = "🗑️ Libérer ce cadeau";
+          cancelBtn.classList.remove("hidden");
+        } else {
+          badgeEl.textContent = "Réservation cadeau";
+          nameInput.value = "";
+          pinInput.value = "";
+          pinInput.required = true;
+          document.getElementById("reserverPinLabel").textContent = "Choisissez un code secret à 4 chiffres *";
+          document.getElementById("reserverPinHelp").textContent = "Retenez ces 4 chiffres : ils vous permettront de modifier ou libérer ce cadeau.";
+          document.getElementById("reserverComment").value = "";
+          submitBtn.textContent = "✅ Valider mon choix";
+          cancelBtn.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("reserveModal").classList.remove("hidden");
+    };
+
+    window.closeReserveModal = function() {
+      document.getElementById("reserveModal").classList.add("hidden");
+      document.getElementById("reserverPinError").classList.add("hidden");
+      document.getElementById("reserverAmountError").classList.add("hidden");
+    };
+
+    window.submitReservation = async function(e) {
+      e.preventDefault();
+      const id = document.getElementById("modalGiftId").value;
+      const contribId = document.getElementById("modalContributionId").value;
+      const gift = gifts.find(g => g.id === id);
+      if (!gift) return;
+
+      const name = document.getElementById("reserverName").value.trim();
+      const pin = document.getElementById("reserverPin").value.trim();
+      const rawAmount = document.getElementById("reserverAmount").value.trim();
+      const comment = document.getElementById("reserverComment").value.trim();
+      if (!name) return;
+
+      if (gift.isMultiBuyer) {
+        const stats = getMultiGoalStats(gift);
+        const contribs = [...stats.contribs];
+        const numericAmount = parseAmountValue(rawAmount);
+        const amountErrEl = document.getElementById("reserverAmountError");
+        amountErrEl.classList.add("hidden");
+
+        if (numericAmount <= 0) {
+          amountErrEl.textContent = "❌ Merci d'indiquer un montant valide supérieur à 0 €.";
+          amountErrEl.classList.remove("hidden");
+          return;
+        }
+
+        if (contribId) {
+          const idx = contribs.findIndex(c => c.id === contribId);
+          if (idx === -1) return;
+          const existing = contribs[idx];
+          if (!isPinAuthorized(existing.pinHash, pin)) {
+            document.getElementById("reserverPinError").classList.remove("hidden");
+            return;
+          }
+          if (stats.hasTarget) {
+            const otherSum = contribs.reduce((sum, c, i) => i === idx ? sum : sum + parseAmountValue(c.amount), 0);
+            const maxAllowed = Math.round((stats.target - otherSum) * 100) / 100;
+            if (numericAmount > maxAllowed + 0.001) {
+              amountErrEl.textContent = `❌ Le montant maximum restant pour atteindre ${formatEuro(stats.target)} est de ${formatEuro(maxAllowed)}.`;
+              amountErrEl.classList.remove("hidden");
+              return;
+            }
+          }
+          contribs[idx] = { ...existing, name, amount: formatEuro(numericAmount), comment, pinHash: existing.pinHash || (/^\d{4}$/.test(pin) ? sha256Pure(pin) : "") };
+        } else {
+          if (!/^\d{4}$/.test(pin)) {
+            alert("Merci de saisir un code secret composé exactement de 4 chiffres.");
+            return;
+          }
+          if (stats.hasTarget && numericAmount > stats.remaining + 0.001) {
+            amountErrEl.textContent = `❌ Il ne reste que ${formatEuro(stats.remaining)} pour compléter ce cadeau de ${formatEuro(stats.target)}.`;
+            amountErrEl.classList.remove("hidden");
+            return;
+          }
+          contribs.push({
+            id: "c-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+            name,
+            pinHash: sha256Pure(pin),
+            amount: formatEuro(numericAmount),
+            comment
+          });
+        }
+
+        const payload = { contributions: contribs, reservedBy: contribs.length > 0 ? `${contribs.length} participant(s)` : "", reservedPinHash: "", comment: "" };
+        if (useFirebase) {
+          await updateDoc(doc(db, COLLECTION_NAME, id), payload);
+        } else {
+          const gIdx = gifts.findIndex(g => g.id === id);
+          if (gIdx !== -1) { gifts[gIdx] = { ...gifts[gIdx], ...payload }; saveLocal(); }
+        }
+        closeReserveModal();
+        return;
+      }
+
+      const isReserved = Boolean(gift.reservedBy && gift.reservedBy.trim() !== "");
+      if (isReserved) {
+        if (!isPinAuthorized(gift.reservedPinHash, pin)) {
+          document.getElementById("reserverPinError").classList.remove("hidden");
+          return;
+        }
+      } else if (!/^\d{4}$/.test(pin)) {
+        alert("Merci de saisir un code secret composé exactement de 4 chiffres.");
+        return;
+      }
+
+      const pinHashToSave = isReserved ? (gift.reservedPinHash || (/^\d{4}$/.test(pin) ? sha256Pure(pin) : "")) : sha256Pure(pin);
+      const payload = { reservedBy: name, reservedPinHash: pinHashToSave, comment };
+
+      if (useFirebase) {
+        await updateDoc(doc(db, COLLECTION_NAME, id), payload);
+      } else {
+        const idx = gifts.findIndex(g => g.id === id);
+        if (idx !== -1) { gifts[idx] = { ...gifts[idx], ...payload }; saveLocal(); }
+      }
+      closeReserveModal();
+    };
+
+    window.releaseGift = async function() {
+      const id = document.getElementById("modalGiftId").value;
+      const contribId = document.getElementById("modalContributionId").value;
+      const gift = gifts.find(g => g.id === id);
+      if (!gift) return;
+      const pin = document.getElementById("reserverPin").value.trim();
+
+      if (gift.isMultiBuyer && contribId) {
+        const contribs = [...getContributions(gift)];
+        const existing = contribs.find(c => c.id === contribId);
+        if (!existing) return;
+        if (!isPinAuthorized(existing.pinHash, pin)) {
+          document.getElementById("reserverPinError").classList.remove("hidden");
+          return;
+        }
+        const updatedContribs = contribs.filter(c => c.id !== contribId);
+        const payload = { contributions: updatedContribs, reservedBy: updatedContribs.length > 0 ? `${updatedContribs.length} participant(s)` : "", reservedPinHash: "", comment: "" };
+        if (useFirebase) {
+          await updateDoc(doc(db, COLLECTION_NAME, id), payload);
+        } else {
+          const gIdx = gifts.findIndex(g => g.id === id);
+          if (gIdx !== -1) { gifts[gIdx] = { ...gifts[gIdx], ...payload }; saveLocal(); }
+        }
+        closeReserveModal();
+        return;
+      }
+
+      if (!isPinAuthorized(gift.reservedPinHash, pin)) {
+        document.getElementById("reserverPinError").classList.remove("hidden");
+        return;
+      }
+
+      const payload = { reservedBy: "", reservedPinHash: "", comment: "" };
+      if (useFirebase) {
+        await updateDoc(doc(db, COLLECTION_NAME, id), payload);
+      } else {
+        const idx = gifts.findIndex(g => g.id === id);
+        if (idx !== -1) { gifts[idx] = { ...gifts[idx], ...payload }; saveLocal(); }
+      }
+      closeReserveModal();
+    };
+
+    function sha256Pure(ascii) {
+      function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+      const mathPow = Math.pow, maxWord = mathPow(2, 32);
+      let result = '';
+      const words = [], asciiBitLength = ascii.length * 8, hash = [], k = [];
+      let primeCounter = 0;
+      const isComposite = {};
+
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+
+      ascii += '\x80';
+      while (ascii.length % 64 - 56) ascii += '\x00';
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words.length] = ((asciiBitLength / maxWord) | 0);
+      words[words.length] = (asciiBitLength);
+
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, j += 16);
+        const oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+          const temp1 = hash[7]
+            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6]))
+            + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash.unshift((temp1 + temp2) | 0);
+          hash[4] = (hash[4] + temp1) | 0;
+          hash.pop();
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    window.handleParentAuth = function() {
+      if (isParentMode) {
+        isParentMode = false;
+        hideNames = true;
+        updateNamesButtonLabel();
+        toggleAddForm(false);
+        document.getElementById("parentPanel").classList.add("hidden");
+        document.getElementById("parentPrivateTabs").classList.add("hidden");
+        document.getElementById("parentActiveBadge").classList.add("hidden");
+        document.getElementById("parentBtnLabel").textContent = "Mode Parents";
+        if (LIST_META[currentList]?.isPrivate) switchList("christmas");
+        else render();
+      } else {
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinError").classList.add("hidden");
+        document.getElementById("pinModal").classList.remove("hidden");
+        setTimeout(() => document.getElementById("pinInput").focus(), 100);
+      }
+    };
+
+    window.closePinModal = function() {
+      document.getElementById("pinModal").classList.add("hidden");
+    };
+
+    window.verifyPin = function(e) {
+      e.preventDefault();
+      const val = document.getElementById("pinInput").value.trim();
+      if (sha256Pure(val) === PARENT_PIN_HASH) {
+        isParentMode = true;
+        updateNamesButtonLabel();
+        closePinModal();
+        document.getElementById("parentPanel").classList.remove("hidden");
+        document.getElementById("parentPrivateTabs").classList.remove("hidden");
+        document.getElementById("parentActiveBadge").classList.remove("hidden");
+        document.getElementById("parentBtnLabel").textContent = "Quitter Parents";
+        render();
+      } else {
+        document.getElementById("pinError").classList.remove("hidden");
+      }
+    };
+
+    window.handleAddGift = async function(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById("submitAddGiftBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enregistrement...";
+
+      try {
+        const isPrivate = Boolean(LIST_META[currentList]?.isPrivate);
+        const newGift = {
+          list: currentList,
+          title: document.getElementById("giftTitle").value.trim(),
+          price: document.getElementById("giftPrice").value.trim(),
+          url: document.getElementById("giftUrl").value.trim(),
+          image: addImageDataUrl || "",
+          note: document.getElementById("giftNote").value.trim(),
+          isMultiBuyer: isPrivate ? false : document.getElementById("giftMultiBuyer").checked,
+          contributions: [],
+          reservedBy: "",
+          reservedPinHash: "",
+          comment: ""
+        };
+
+        if (useFirebase) {
+          await addDoc(collection(db, COLLECTION_NAME), { ...newGift, createdAt: serverTimestamp() });
+        } else {
+          gifts.unshift({ id: "local-" + Date.now(), ...newGift });
+          saveLocal();
+        }
+
+        document.getElementById("addGiftForm").reset();
+        clearSelectedImage("add");
+        toggleAddForm(false);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "✅ Enregistrer le cadeau";
+      }
+    };
+
+    window.openEditModal = function(id) {
+      const gift = gifts.find(g => g.id === id);
+      if (!gift) return;
+      document.getElementById("editGiftId").value = gift.id;
+      document.getElementById("editTitle").value = gift.title;
+      document.getElementById("editList").value = gift.list || "christmas";
+      document.getElementById("editPrice").value = gift.price || "";
+      document.getElementById("editUrl").value = gift.url || "";
+      document.getElementById("editNote").value = gift.note || "";
+      document.getElementById("editMultiBuyer").checked = Boolean(gift.isMultiBuyer);
+      document.getElementById("editImageFile").value = "";
+
+      editImageDataUrl = gift.image || "";
+      if (editImageDataUrl) {
+        document.getElementById("editImagePreview").src = editImageDataUrl;
+        document.getElementById("editImagePreviewWrap").classList.remove("hidden");
+      } else {
+        document.getElementById("editImagePreview").src = "";
+        document.getElementById("editImagePreviewWrap").classList.add("hidden");
+      }
+
+      document.getElementById("editModal").classList.remove("hidden");
+    };
+
+    window.closeEditModal = function() {
+      document.getElementById("editModal").classList.add("hidden");
+    };
+
+    window.submitEditGift = async function(e) {
+      e.preventDefault();
+      const id = document.getElementById("editGiftId").value;
+      const gift = gifts.find(g => g.id === id);
+      const targetList = document.getElementById("editList").value;
+      const isPrivate = Boolean(LIST_META[targetList]?.isPrivate);
+      const nextMulti = isPrivate ? false : document.getElementById("editMultiBuyer").checked;
+
+      const updates = {
+        title: document.getElementById("editTitle").value.trim(),
+        list: targetList,
+        price: document.getElementById("editPrice").value.trim(),
+        url: document.getElementById("editUrl").value.trim(),
+        image: editImageDataUrl || "",
+        note: document.getElementById("editNote").value.trim(),
+        isMultiBuyer: nextMulti
+      };
+
+      if (gift && nextMulti && !gift.isMultiBuyer && gift.reservedBy && gift.reservedBy.trim() !== "") {
+        updates.contributions = [{
+          id: "migrated-" + Date.now(),
+          name: gift.reservedBy.trim(),
+          pinHash: gift.reservedPinHash || "",
+          amount: "",
+          comment: gift.comment || ""
+        }];
+        updates.reservedBy = "1 participant(s)";
+        updates.reservedPinHash = "";
+        updates.comment = "";
+      }
+
+      if (useFirebase) {
+        await updateDoc(doc(db, COLLECTION_NAME, id), updates);
+      } else {
+        const idx = gifts.findIndex(g => g.id === id);
+        if (idx !== -1) { gifts[idx] = { ...gifts[idx], ...updates }; saveLocal(); }
+      }
+      closeEditModal();
+    };
+
+    window.deleteGift = async function(id) {
+      if (!confirm("Supprimer définitivement ce cadeau de la liste ?")) return;
+      if (useFirebase) {
+        await deleteDoc(doc(db, COLLECTION_NAME, id));
+      } else {
+        gifts = gifts.filter(g => g.id !== id);
+        saveLocal();
+      }
+    };
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
