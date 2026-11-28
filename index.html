@@ -429,7 +429,7 @@
     };
 
     const COLLECTION_NAME = "gift_maiwenn";
-    // Empreinte SHA-256 du code PIN Parents (2205)
+    // Empreinte SHA-256 (UTF-8) du code PIN Parents (2205)
     const PARENT_PIN_HASH = "6561b2aa0c4e18b47152e153e25f36738e04e323aa9e6d8db917c4203b9a841e";
 
     let currentList = "christmas";
@@ -462,6 +462,14 @@
     };
 
     const DEMO_STORAGE_KEY = "family_wishlists_maiwenn_v1";
+
+    async function sha256Utf8(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
 
     function formatEuro(val) {
       const rounded = Math.round(val * 100) / 100;
@@ -981,11 +989,11 @@
       }
     };
 
-    function isPinAuthorized(storedPinHash, enteredPin) {
+    async function isPinAuthorized(storedPinHash, enteredPin) {
       if (isParentMode || !storedPinHash) return true;
       const cleanPin = (enteredPin || "").trim();
       if (!cleanPin) return false;
-      const hash = sha256Pure(cleanPin);
+      const hash = await sha256Utf8(cleanPin);
       return hash === storedPinHash || hash === PARENT_PIN_HASH;
     }
 
@@ -1032,7 +1040,7 @@
       }).join("");
     }
 
-    window.selectContributionToEdit = function(giftId, contribId) {
+    window.selectContributionToEdit = async function(giftId, contribId) {
       const gift = gifts.find(g => g.id === giftId);
       if (!gift) return;
       const stats = getMultiGoalStats(gift);
@@ -1069,7 +1077,8 @@
       }
 
       const pinInput = document.getElementById("reserverPin");
-      pinInput.value = (savedPin && contrib.pinHash && sha256Pure(savedPin) === contrib.pinHash) ? savedPin : "";
+      const savedMatches = savedPin && contrib.pinHash && (await sha256Utf8(savedPin)) === contrib.pinHash;
+      pinInput.value = savedMatches ? savedPin : "";
       pinInput.required = !isParentMode && Boolean(contrib.pinHash);
       document.getElementById("reserverPinLabel").textContent = isParentMode ? "Code secret à 4 chiffres (non requis en Mode Parents)" : "Votre code secret à 4 chiffres *";
       document.getElementById("reserverPinHelp").textContent = isParentMode ? "En tant que parent, vous pouvez modifier ou retirer cette participation." : "Saisissez le code à 4 chiffres choisi lors de votre participation.";
@@ -1130,7 +1139,7 @@
       document.getElementById("cancelReservationBtn").classList.add("hidden");
     };
 
-    window.openReserveModal = function(giftId) {
+    window.openReserveModal = async function(giftId) {
       const gift = gifts.find(g => g.id === giftId);
       if (!gift) return;
 
@@ -1171,7 +1180,8 @@
           badgeEl.textContent = "Modifier / Libérer la réservation";
           nameInput.value = (isParentMode && !hideNames) ? gift.reservedBy : (savedUser || "");
           document.getElementById("reserverComment").value = (isParentMode && !hideNames) ? (gift.comment || "") : "";
-          pinInput.value = (savedPin && gift.reservedPinHash && sha256Pure(savedPin) === gift.reservedPinHash) ? savedPin : "";
+          const savedMatches = savedPin && gift.reservedPinHash && (await sha256Utf8(savedPin)) === gift.reservedPinHash;
+          pinInput.value = savedMatches ? savedPin : "";
           pinInput.required = !isParentMode && Boolean(gift.reservedPinHash);
           document.getElementById("reserverPinLabel").textContent = isParentMode ? "Code secret à 4 chiffres (non requis en Mode Parents)" : "Votre code secret à 4 chiffres *";
           document.getElementById("reserverPinHelp").textContent = isParentMode ? "En tant que parent, vous pouvez modifier ou libérer ce cadeau directement." : "Saisissez le code à 4 chiffres choisi lors de la réservation.";
@@ -1230,7 +1240,7 @@
           const idx = contribs.findIndex(c => c.id === contribId);
           if (idx === -1) return;
           const existing = contribs[idx];
-          if (!isPinAuthorized(existing.pinHash, pin)) {
+          if (!(await isPinAuthorized(existing.pinHash, pin))) {
             document.getElementById("reserverPinError").classList.remove("hidden");
             return;
           }
@@ -1243,7 +1253,8 @@
               return;
             }
           }
-          contribs[idx] = { ...existing, name, amount: formatEuro(numericAmount), comment, pinHash: existing.pinHash || (/^\d{4}$/.test(pin) ? sha256Pure(pin) : "") };
+          const pinHash = existing.pinHash || (/^\d{4}$/.test(pin) ? await sha256Utf8(pin) : "");
+          contribs[idx] = { ...existing, name, amount: formatEuro(numericAmount), comment, pinHash };
         } else {
           if (!/^\d{4}$/.test(pin)) {
             alert("Merci de saisir un code secret composé exactement de 4 chiffres.");
@@ -1257,7 +1268,7 @@
           contribs.push({
             id: "c-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
             name,
-            pinHash: sha256Pure(pin),
+            pinHash: await sha256Utf8(pin),
             amount: formatEuro(numericAmount),
             comment
           });
@@ -1276,7 +1287,7 @@
 
       const isReserved = Boolean(gift.reservedBy && gift.reservedBy.trim() !== "");
       if (isReserved) {
-        if (!isPinAuthorized(gift.reservedPinHash, pin)) {
+        if (!(await isPinAuthorized(gift.reservedPinHash, pin))) {
           document.getElementById("reserverPinError").classList.remove("hidden");
           return;
         }
@@ -1285,7 +1296,9 @@
         return;
       }
 
-      const pinHashToSave = isReserved ? (gift.reservedPinHash || (/^\d{4}$/.test(pin) ? sha256Pure(pin) : "")) : sha256Pure(pin);
+      const pinHashToSave = isReserved
+        ? (gift.reservedPinHash || (/^\d{4}$/.test(pin) ? await sha256Utf8(pin) : ""))
+        : await sha256Utf8(pin);
       const payload = { reservedBy: name, reservedPinHash: pinHashToSave, comment };
 
       if (useFirebase) {
@@ -1308,7 +1321,7 @@
         const contribs = [...getContributions(gift)];
         const existing = contribs.find(c => c.id === contribId);
         if (!existing) return;
-        if (!isPinAuthorized(existing.pinHash, pin)) {
+        if (!(await isPinAuthorized(existing.pinHash, pin))) {
           document.getElementById("reserverPinError").classList.remove("hidden");
           return;
         }
@@ -1324,7 +1337,7 @@
         return;
       }
 
-      if (!isPinAuthorized(gift.reservedPinHash, pin)) {
+      if (!(await isPinAuthorized(gift.reservedPinHash, pin))) {
         document.getElementById("reserverPinError").classList.remove("hidden");
         return;
       }
@@ -1338,63 +1351,6 @@
       }
       closeReserveModal();
     };
-
-    function sha256Pure(ascii) {
-      function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
-      const mathPow = Math.pow, maxWord = mathPow(2, 32);
-      let result = '';
-      const words = [], asciiBitLength = ascii.length * 8, hash = [], k = [];
-      let primeCounter = 0;
-      const isComposite = {};
-
-      for (let candidate = 2; primeCounter < 64; candidate++) {
-        if (!isComposite[candidate]) {
-          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
-          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
-          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
-        }
-      }
-
-      ascii += '\x80';
-      while (ascii.length % 64 - 56) ascii += '\x00';
-      for (let i = 0; i < ascii.length; i++) {
-        const j = ascii.charCodeAt(i);
-        words[i >> 2] |= j << ((3 - i) % 4) * 8;
-      }
-      words[words.length] = ((asciiBitLength / maxWord) | 0);
-      words[words.length] = (asciiBitLength);
-
-      for (let j = 0; j < words.length;) {
-        const w = words.slice(j, j += 16);
-        const oldHash = hash.slice(0);
-        for (let i = 0; i < 64; i++) {
-          const w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
-          const temp1 = hash[7]
-            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
-            + ((e & hash[5]) ^ ((~e) & hash[6]))
-            + k[i]
-            + (w[i] = (i < 16) ? w[i] : (
-              w[i - 16]
-              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
-              + w[i - 7]
-              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
-            ) | 0);
-          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
-            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-          hash.unshift((temp1 + temp2) | 0);
-          hash[4] = (hash[4] + temp1) | 0;
-          hash.pop();
-        }
-        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
-      }
-      for (let i = 0; i < 8; i++) {
-        for (let j = 3; j + 1; j--) {
-          const b = (hash[i] >> (j * 8)) & 255;
-          result += ((b < 16) ? '0' : '') + b.toString(16);
-        }
-      }
-      return result;
-    }
 
     window.handleParentAuth = function() {
       if (isParentMode) {
@@ -1420,10 +1376,11 @@
       document.getElementById("pinModal").classList.add("hidden");
     };
 
-    window.verifyPin = function(e) {
+    window.verifyPin = async function(e) {
       e.preventDefault();
       const val = document.getElementById("pinInput").value.trim();
-      if (sha256Pure(val) === PARENT_PIN_HASH) {
+      const hash = await sha256Utf8(val);
+      if (hash === PARENT_PIN_HASH) {
         isParentMode = true;
         updateNamesButtonLabel();
         closePinModal();
