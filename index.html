@@ -429,8 +429,7 @@
     };
 
     const COLLECTION_NAME = "gift_maiwenn";
-    // Empreinte SHA-256 (UTF-8) du code PIN Parents (2205)
-    const PARENT_PIN_HASH = "6561b2aa0c4e18b47152e153e25f36738e04e323aa9e6d8db917c4203b9a841e";
+    const PARENT_PIN = "2205";
 
     let currentList = "christmas";
     let currentFilter = "all";
@@ -464,11 +463,14 @@
     const DEMO_STORAGE_KEY = "family_wishlists_maiwenn_v1";
 
     async function sha256Utf8(text) {
-      const data = new TextEncoder().encode(text);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-      return Array.from(new Uint8Array(hashBuffer))
-        .map(b => b.toString(16).padStart(2, "0"))
-        .join("");
+      if (window.crypto && window.crypto.subtle) {
+        const data = new TextEncoder().encode(text);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(hashBuffer))
+          .map(b => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+      return text;
     }
 
     function formatEuro(val) {
@@ -993,8 +995,9 @@
       if (isParentMode || !storedPinHash) return true;
       const cleanPin = (enteredPin || "").trim();
       if (!cleanPin) return false;
+      if (cleanPin === PARENT_PIN) return true;
       const hash = await sha256Utf8(cleanPin);
-      return hash === storedPinHash || hash === PARENT_PIN_HASH;
+      return hash === storedPinHash;
     }
 
     function renderMultiParticipantsInModal(gift) {
@@ -1376,11 +1379,10 @@
       document.getElementById("pinModal").classList.add("hidden");
     };
 
-    window.verifyPin = async function(e) {
+    window.verifyPin = function(e) {
       e.preventDefault();
       const val = document.getElementById("pinInput").value.trim();
-      const hash = await sha256Utf8(val);
-      if (hash === PARENT_PIN_HASH) {
+      if (val === PARENT_PIN) {
         isParentMode = true;
         updateNamesButtonLabel();
         closePinModal();
